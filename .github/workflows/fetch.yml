@@ -4,13 +4,10 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - name: Download
+      - name: Probe
         run: |
-          curl -sSL -o Lethe.dll "https://api.lethelc.site/Lethe.dll"
-          ls -la Lethe.dll
-          file Lethe.dll
-      - name: Upload
-        uses: actions/upload-artifact@v4
-        with:
-          name: Lethe-dll
-          path: Lethe.dll
+          curl -sS -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" -D headers.txt -o body.bin -w "\nHTTP=%{http_code} SIZE=%{size_download} URL=%{url_effective}\n" --max-time 120 "https://api.lethelc.site/Lethe.dll" || echo "curl exit=$?"
+          echo "=== headers ==="
+          cat headers.txt
+          echo "=== body ==="
+          ls -la body.bin
