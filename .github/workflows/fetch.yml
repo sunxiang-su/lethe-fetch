@@ -6,11 +6,10 @@ jobs:
     steps:
       - name: Download
         run: |
-          for i in 1 2 3 4 5; do
-            echo "--- 第 $i 次 ---"
-            curl -sS -L -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" -w "\nHTTP=%{http_code} SIZE=%{size_download}\n" --max-time 60 -o Lethe.dll "https://api.lethelc.site/Lethe.dll" || true
-            if [ -s Lethe.dll ]; then echo "拿到了"; break; fi
-            sleep 3
+          for region in hkg nrt sin sjc; do
+            echo "--- 区域 $region ---"
+            curl -sS -L -A "Mozilla/5.0" -H "fly-prefer-region: $region" -w "\nHTTP=%{http_code} SIZE=%{size_download}\n" --max-time 60 -o Lethe.dll "https://api.lethelc.site/Lethe.dll" || true
+            if [ -s Lethe.dll ]; then echo "拿到了 $region"; break; fi
           done
           ls -la Lethe.dll
       - name: Upload
