@@ -4,14 +4,9 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - name: Get fresh URL
-        run: |
-          curl -sS -D headers.txt -o /dev/null "https://api.lethelc.site/Lethe.dll"
-          grep -i '^location:' headers.txt | sed 's/^[Ll]ocation: //' | tr -d '\r' > url.txt
-          cat url.txt
       - name: Download
         run: |
-          curl -sSL -o Lethe.dll "$(cat url.txt)"
+          curl -sSL -o Lethe.dll "https://api.lethelc.site/Lethe.dll"
           ls -la Lethe.dll
           file Lethe.dll
       - name: Upload
